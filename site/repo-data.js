@@ -361,17 +361,56 @@ const BRANDEX_REPOS = {
     "deploy": null,
     "status": [
       2,
+      2,
       1,
-      0,
-      1,
+      2,
       0
     ],
-    "current": "Map files & schema",
-    "next": "Verify setup",
+    "current": "Audit complete",
+    "next": "Validate X/A/N folders",
     "detail": {
-      "schema": "A folder inventory app, not a client database. Directory traversal supplies client and case folders to the parser; TM number can be absent.",
-      "structure": "Python CLI and export code, plus parser_v2/ for tokenization, extraction and validation. Full folder/file mapping is not complete.",
-      "audit": "Initial parsing audit completed. Numeric-only child case references need parent corroboration. No live scan or changes made."
+      "schema": "A folder-inventory CLI, not a live case database. Case and document fields are outputs; source folders and legal stages remain unchanged.",
+      "structure": "Legacy main.py and the separate V2 parser share a repo. Drive API helpers offer another inventory route; setup and credentials are environment-specific.",
+      "audit": "13 Python source files parsed; five isolated synthetic tokenizer fixtures checked. The standard package import requires dependencies that were not installed; the fixtures loaded the pure tokenizer only. No folder inventory or Sheet write."
+    },
+    "file_groups": [
+      [
+        "Client and case folders",
+        "parser_v2/tokenizer.py; parser_v2/rules.py; parser_v2/parser.py",
+        "Tokenize folder names and apply case rules"
+      ],
+      [
+        "Inventory sources",
+        "parser_v2/directory.py; drive_api/scanner.py; drive_api/local_source.py",
+        "Directory traversal and Drive inventory"
+      ],
+      [
+        "Legacy classification and export",
+        "main.py; custom_rules.json; requirements.txt",
+        "Classify files and prepare local or Sheets exports"
+      ],
+      [
+        "Handoff",
+        "docs/PROJECT_PROGRESS.md; .agents/AGENTS.md; SECURITY.md",
+        "Project history and operator guidance"
+      ]
+    ],
+    "followup": {
+      "bugs": "V2 recognizes prefixed case references but not a digits-only child token such as 096-048. The TM number and class can still parse. Unresolved case identity is not grounds for a rename.",
+      "tips": "Reconcile child tokens with the verified parent only when the client digits agree and the match is unique. Preserve zeros. Check one X, A and N example plus a mismatch before any write.",
+      "checks": "32 tracked files. 7/11 checklist categories present: README, About, install instructions, agent guidance, security, maintainer notes and contributor data. Requirements list present but no lockfile, tracked CI or standalone ADR set found. No application deployment guide; a landing page is not runtime evidence. One local documentation link checked and resolved. Custom social image observed. 13 Python source files parsed; five isolated synthetic tokenizer fixtures checked. The standard package import requires dependencies that were not installed; the fixtures loaded the pure tokenizer only. No folder inventory or Sheet write.",
+      "pin": "542f8e7650f44a25aab4e7f9f0b9d0256bbbf118",
+      "branch": "master",
+      "contributors": [
+        [
+          "0utLawzz",
+          249535948
+        ],
+        [
+          "replit-agent",
+          207944715
+        ]
+      ]
     }
   },
   "10": {
@@ -382,22 +421,57 @@ const BRANDEX_REPOS = {
     "note": "Legacy lineage: Brandex Workflow.",
     "restricted": false,
     "source": "https://github.com/0utLawzz/Brandex-MailMerge",
-    "audit": null,
+    "audit": "https://github.com/0utLawzz/Brandex-MailMerge/tree/9264e250a57562aeaf69cac1bdded68b158774d3",
     "logo": null,
     "deploy": null,
     "status": [
       2,
-      0,
-      0,
-      0,
+      2,
+      1,
+      2,
       0
     ],
-    "current": "Map files & schema",
-    "next": "Verify setup",
+    "current": "Audit complete",
+    "next": "Fix Records, then test",
     "detail": {
-      "schema": "Database or data-model review pending. No schema is assumed.",
-      "structure": "Folder and file usage review pending.",
-      "audit": "No detailed audit recorded. Source review, defensive checks and test outcomes will be added here."
+      "schema": "The form collects TM application data; Apps Script generates documents and logs rows in Sheets. Document generation, document export and official submission are separate actions.",
+      "structure": "Static Pages front end, historical Apps Script restoration procedure, and Sheets/Drive integrations. The frontend commit alone does not reproduce the complete hosted backend.",
+      "audit": "Three top-level JS/Apps Script syntax checks passed. Two of three inline page scripts passed; Record View failed. The current public Records HTML matches the pinned copy and includes this defect. No calls to hosted Apps Script, no client data opened, and no backend acceptance run."
+    },
+    "file_groups": [
+      [
+        "TM-1 and TM-48 input",
+        "trademark-application.html; config.js",
+        "Application input and frontend configuration"
+      ],
+      [
+        "Records and statistics",
+        "records.html; STATUS_AND_COLUMNS.md",
+        "Record View and data-column conventions"
+      ],
+      [
+        "Document generation backend",
+        "Brandex-MailMerge-Full.gs; ADD-doGet.gs; DEPLOY-GUIDE.md",
+        "Local restore instructions and Apps Script reference, not a full backend at this revision"
+      ],
+      [
+        "Publishing and handoff",
+        "index.html; .github/workflows/ci.yml; RELEASE_NOTES.md",
+        "Pages entry point, structural checks and releases"
+      ]
+    ],
+    "followup": {
+      "bugs": "The inline Record View script fails syntax checking because an error-display string is malformed. The pinned Apps Script file is a restore stub, not the complete generator despite its filename.",
+      "tips": "Correct the Records syntax and add inline JavaScript parsing to CI. Document a reproducible backend snapshot and staff authorization before reconnecting to real data. Compare against the current Workflow document path before reuse.",
+      "checks": "30 tracked files. 8/11 checklist categories present: README, About, setup and deployment guidance, CI, security, maintainer notes and contributors. No dependency lock, agent instructions or standalone ADR found. Five local README links checked and resolved. Custom social image observed. Three top-level JS/Apps Script syntax checks passed. Two of three inline page scripts passed; Record View failed. The current public Records HTML matches the pinned copy and includes this defect. No calls to hosted Apps Script, no client data opened, and no backend acceptance run.",
+      "pin": "9264e250a57562aeaf69cac1bdded68b158774d3",
+      "branch": "main",
+      "contributors": [
+        [
+          "0utLawzz",
+          249535948
+        ]
+      ]
     }
   },
   "11": {
@@ -460,22 +534,62 @@ const BRANDEX_REPOS = {
     "note": "Case view covers required fields for journal work. Not a replacement for general bulk Mail Merge; CMS overlap remains for audit.",
     "restricted": false,
     "source": "https://github.com/0utLawzz/Doc-Studio-v2",
-    "audit": null,
+    "audit": "https://github.com/0utLawzz/Doc-Studio-v2/tree/8ebf647c323384f66ff21278abd940aedfc96204",
     "logo": "assets/repo-journal.svg",
     "deploy": null,
     "status": [
       2,
+      2,
       1,
-      0,
-      0,
+      2,
       0
     ],
-    "current": "Map files & schema",
-    "next": "Verify setup",
+    "current": "Audit complete",
+    "next": "Test offline PDF & auth",
     "detail": {
-      "schema": "README documents a case datasheet and Firebase sync. A deployed database schema was not inspected.",
-      "structure": "Journal extraction, review queue and publication document tooling are documented. File-by-file usage remains to be verified.",
-      "audit": "Source summary reviewed; security and hosted workflow tests remain pending."
+      "schema": "Active journal and Sheet paths reference client-side Firebase and Google OAuth. A separate checked-in Supabase migration describes a document-workspace model; it is not evidence that this model runs in the current hosted journal app.",
+      "structure": "FolioParse OCR, journal imports and publication tools are visible in source. Current docs describe two different product boundaries; confirm the intended hosted target before connecting systems.",
+      "audit": "Four of four expected offline OCR assets are present. No build, OCR runtime, authentication or live sync executed during this audit. Bun lockfile present while README describes npm; align them before claiming a reproducible build."
+    },
+    "file_groups": [
+      [
+        "Journal input and OCR",
+        "src/components/FolioParsePanel.tsx; src/lib/folioparse/offlineExtractor.ts; public/ocr/",
+        "PDF/image extraction and local OCR assets"
+      ],
+      [
+        "Matching and review",
+        "src/lib/journal/engine.ts; src/components/ReviewQueueView.tsx",
+        "Match evidence and queue staff review"
+      ],
+      [
+        "Case and Sheet sync",
+        "src/components/DatabaseView.tsx; src/lib/google/googleSheetsClient.ts; src/lib/firebase/firestoreSync.ts",
+        "Case worksheet and workspace sync paths"
+      ],
+      [
+        "Publication documents",
+        "src/components/Journal909GeneratorView.tsx; src/lib/journal/pdfGenerator.ts",
+        "Publication output and format presets"
+      ],
+      [
+        "Security and architecture",
+        "firestore.rules; supabase/migrations/0001_initial_schema.sql; AGENTS.md",
+        "Distinguish runtime path, schema reference and instructions"
+      ]
+    ],
+    "followup": {
+      "bugs": "README and agent guidance describe different product boundaries. The main app documents a journal and case monitor whereas the agent instructions describe a standalone document studio; the Supabase migration is not runtime proof.",
+      "tips": "Align README, agent instructions and deployment with the actual product. Test OCR on one synthetic PDF with the network disabled, then test private sync and access separately in a nonproduction workspace. Keep journal matching distinct from filing status.",
+      "checks": "249 tracked files. 7/11 checklist categories present: README, About, installation, lockfile, agent guidance, security and contributors. No tracked CI, standalone ADR, distinct maintainer memory or verified deployment guide found. No relative links in checked core docs; GitHub-generated social card observed. Four of four expected offline OCR assets are present. No build, OCR runtime, authentication or live sync executed during this audit. Bun lockfile present while README describes npm; align them before claiming a reproducible build.",
+      "pin": "8ebf647c323384f66ff21278abd940aedfc96204",
+      "branch": "main",
+      "contributors": [
+        [
+          "net1o",
+          355944358
+        ]
+      ]
     }
   }
 };
