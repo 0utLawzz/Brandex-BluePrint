@@ -2,6 +2,8 @@
 
 Private engineering reference. First scope: trademark only. This is not a case-file store, live registry, or financial ledger. No credentials or client documents belong here.
 
+[Open the visual repository map](overview.html). Download the HTML and open it in a browser to use the filters.
+
 ## Repository inventory
 
 | Repository | Default branch observed | Role | Review depth |
