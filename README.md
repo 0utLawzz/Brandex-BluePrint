@@ -1,36 +1,61 @@
-# Brandex System Blueprint
+# Brandex Law Associate | System Blueprint
 
-Private engineering reference. First scope: trademark only. This is not a case-file store, live registry, or financial ledger. No credentials or client documents belong here.
+[Open the Project Blueprint](site/index.html) · [Brandex Workflow profile](site/workflow.html)
 
-[Open the visual repository map](overview.html). Download the HTML and open it in a browser to use the filters.
+Public project overview. No client records, credentials or restricted console details belong in this repository. The actual Pages content is in `site/`; root entry points only preserve the original Pages URLs.
 
-## Repository inventory
+## Unified
 
-| Repository | Default branch observed | Role | Review depth |
-|---|---|---|---|
-| [0utLawzz/Brandex-Workflow](https://github.com/0utLawzz/Brandex-Workflow) | `main` | Operational case data and bulk trademark document generation; Doc Studio and legacy Drive paths need separate audit. | Discovery / source preview |
-| [0utLawzz/Brandex-Client-Ledger](https://github.com/0utLawzz/Brandex-Client-Ledger) | `main` | Client accounts, stage charges, receipts and balances; review CMS handoff separately. | Discovery / source preview |
-| [0utLawzz/Brandex-Database-CMS](https://github.com/0utLawzz/Brandex-Database-CMS) | `main` | Trademark case records and workflow rules; ledger documents have competing architecture descriptions. | Discovery / source preview |
-| [0utLawzz/Brandex-Integration-Handover](https://github.com/0utLawzz/Brandex-Integration-Handover) | `integration/shared-modules-development` | Owner-confirmed test workspace for the Brandex merge project. Not the production merge. | Merge test project |
-| [0utLawzz/Brandex-Tax-NTN](https://github.com/0utLawzz/Brandex-Tax-NTN) | `main` | Separate tax/NTN application; outside first trademark pass. | Discovery / source preview |
-| [0utLawzz/Brandex-MailMerge](https://github.com/0utLawzz/Brandex-MailMerge) | `main` | Earlier TM-1/TM-48 generation and record views; candidate for comparison, not replacement by default. | Discovery / source preview |
-| [0utLawzz/Brandex-Drive-Parser](https://github.com/0utLawzz/Brandex-Drive-Parser) | `master` | Folder inventory, filename hints and case parsing; numeric child folder gap confirmed. | [Initial audit](audits/brandex-drive-parser.md) |
-| [0utLawzz/Brandex-IP-Docket](https://github.com/0utLawzz/Brandex-IP-Docket) | `main` | IP docket, filing tracker and deadline workflows; compare boundaries later. | Discovery / source preview |
-| [0utLawzz/BR-Workflow-Test](https://github.com/0utLawzz/BR-Workflow-Test) | `main` | Test candidate; role not confirmed from its generic README. | Discovery / source preview |
-| [net2nadeem/Brandex-CMS-v2](https://github.com/net2nadeem/Brandex-CMS-v2) | `main` | Related repository on second GitHub connection; lineage and active deployment not assumed. | Discovery only |
-| [net2nadeem/Brandex-Client-Ledger](https://github.com/net2nadeem/Brandex-Client-Ledger) | `main` | Related repository on second GitHub connection; lineage and active deployment not assumed. | Discovery only |
-| [net2nadeem/BR-Workflow](https://github.com/net2nadeem/BR-Workflow) | `main` | Related repository on second GitHub connection; lineage and active deployment not assumed. | Discovery only |
-| [0utLawzz/RemitMerge-Studio](https://github.com/0utLawzz/RemitMerge-Studio) | `main` | Browser-based PDF merge reference; not a Brandex case data source. | Source preview |
+Merge testing only. Not the production system.
 
-| [0utLawzz/stamp-batch](https://github.com/0utLawzz/stamp-batch) | `main` | Local batch scan, PDF and image-processing helper. | Candidate; adoption unverified |
-| [0utLawzz/Document-Enhancer](https://github.com/0utLawzz/Document-Enhancer) | `main` | Local scan enhancement and cleanup. | Candidate; adoption unverified |
+- [Brandex Integration Handover](https://github.com/0utLawzz/Brandex-Integration-Handover) — Tests how the three main sources fit together.
 
-[Repository discovery and inclusion rules](audits/repository-discovery.md)
+## Main Sources
 
-## Reading order
+The three systems from which the unified design draws.
 
-1. [Trademark source blueprint](rules/trademark-source-blueprint.md)
-2. [Audit method and template](audits/README.md)
-3. [Open decisions](decisions/README.md)
+- [Brandex Workflow](https://github.com/0utLawzz/Brandex-Workflow) — Bulk trademark document generation and document workflows.
+- [Brandex Client Ledger](https://github.com/0utLawzz/Brandex-Client-Ledger) — Client accounts, stage charges, receipts and balances.
+- [Brandex Database CMS](https://github.com/0utLawzz/Brandex-Database-CMS) — Case records, legal stages and sub-stages.
 
-Both connected accounts were screened on 17-Dec-2026 (32 visible source repos, 15 indexed including candidates). Inaccessible repos were not assessed. Begin audits with Database CMS, Client Ledger, Workflow, and Drive Parser; then compare handover and historical generators before proposing replacements.
+## Legacy & References
+
+Earlier work to compare for useful functions, not main sources.
+
+- **BR Workflow Test** (restricted source) — Early testing reference for Brandex Workflow.
+- [BR Workflow](https://github.com/net2nadeem/BR-Workflow) — Earlier legal CMS and trademark workflow.
+- [Brandex CMS v2](https://github.com/net2nadeem/Brandex-CMS-v2) — Earlier CMS reference identified by the owner.
+- [Brandex Client Ledger](https://github.com/net2nadeem/Brandex-Client-Ledger) — Earlier stage-payment and client account reference.
+
+## Drive & Case Structure
+
+How client and case folders are organized.
+
+- [Brandex Drive Parser](https://github.com/0utLawzz/Brandex-Drive-Parser) — Extracts folder, client, case, TM and class references for inventory.
+
+## Mail Merge References
+
+Compare form and PDF generation without choosing a replacement yet.
+
+- [Brandex MailMerge](https://github.com/0utLawzz/Brandex-MailMerge) — Brandex's initial mail-merge project for trademark forms.
+- [RemitMerge Studio](https://github.com/0utLawzz/RemitMerge-Studio) — Browser-based form merge and direct PDF generation.
+
+## Tax & NTN
+
+Separate service. Outside the trademark merge.
+
+- **Brandex Tax NTN** (restricted source) — Dedicated Tax and NTN system for a later services phase.
+
+## Journal & Publication
+
+Separate table for the journal workflow and its case view.
+
+- [Doc Studio v2](https://github.com/0utLawzz/Doc-Studio-v2) — Journal monitoring, PDF/OCR extraction, case datasheet and publication document generation.
+
+## Working references
+
+- [Trademark source blueprint](rules/trademark-source-blueprint.md)
+- [Audit index](audits/README.md)
+- [Open decisions](decisions/README.md)
+
+The project overview is not approval to migrate, retire repos or change live case records.
