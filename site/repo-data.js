@@ -40,15 +40,15 @@ const BRANDEX_REPOS = {
       2,
       2,
       2,
-      1,
+      2,
       0
     ],
-    "current": "Finish audit",
-    "next": "Verify results",
+    "current": "Verify results",
+    "next": "Review pilot",
     "detail": {
       "schema": "Database or data-model review pending. No schema is assumed.",
       "structure": "Folder and file usage review pending.",
-      "audit": "No detailed audit recorded. Source review, defensive checks and test outcomes will be added here."
+      "audit": "Source, schema, docs and focused tests reviewed. Hosted acceptance remains pending."
     }
   },
   "3": {
