@@ -257,17 +257,22 @@ const BRANDEX_REPOS = {
     "deploy": null,
     "status": [
       2,
+      1,
       0,
-      0,
-      0,
+      1,
       0
     ],
-    "current": "Map files & schema",
-    "next": "Verify setup",
+    "current": "Source limited",
+    "next": "Locate runnable snapshot",
     "detail": {
-      "schema": "Database or data-model review pending. No schema is assumed.",
-      "structure": "Folder and file usage review pending.",
-      "audit": "No detailed audit recorded. Source review, defensive checks and test outcomes will be added here."
+      "schema": "No runtime schema verified in this restricted reference.",
+      "structure": "Restricted source review found documentation but no verified runnable implementation.",
+      "audit": "Read-only review attempted; no runnable tests or deployment verified."
+    },
+    "followup": {
+      "bugs": "No runtime defect assessed. Source evidence is limited.",
+      "tips": "Keep as a historical reference until a runnable revision is identified.",
+      "checks": "Private source and visibility checked. Broader documentation, test and hosting coverage unverified; no source details published."
     }
   },
   "6": {
@@ -482,23 +487,63 @@ const BRANDEX_REPOS = {
     "note": "Reference only; not a Brandex case data source.",
     "restricted": false,
     "source": "https://github.com/0utLawzz/RemitMerge-Studio",
-    "audit": null,
+    "audit": "https://github.com/0utLawzz/RemitMerge-Studio/tree/d62cf3c37471e48a12637d80684c6615190196e8",
     "logo": null,
     "deploy": null,
     "status": [
       2,
-      0,
-      0,
-      0,
+      2,
+      1,
+      2,
       0
     ],
-    "current": "Map files & schema",
-    "next": "Verify setup",
+    "current": "Verify results",
+    "next": "Test A4 and labels",
     "detail": {
-      "schema": "Database or data-model review pending. No schema is assumed.",
-      "structure": "Folder and file usage review pending.",
-      "audit": "No detailed audit recorded. Source review, defensive checks and test outcomes will be added here."
-    }
+      "schema": "Local browser records, placement profiles and archive logs; no shared Brandex case database.",
+      "structure": "A Vite browser tool with separate CSV import, layout, archive and dispatch-label modules.",
+      "audit": "Four focused offline CSV fixture checks reproduced duplicate-header handling, separate dates, quoted commas and trimming. Full UI, export sizing and hosting not tested."
+    },
+    "followup": {
+      "bugs": "Quoted field whitespace is trimmed despite the README's strict CSV compliance claim. README uses npm while the tracked lockfile is Bun.",
+      "tips": "Decide which fields preserve exact text. Verify millimeter positions and 100% A4 print scale on one synthetic record. Treat browser storage as local, not a shared vault or backup.",
+      "checks": "43 tracked files. 9/11 Brandex checklist categories present; no tracked CI workflow or standalone ADR set observed. Six of six relative README links resolved. GitHub-generated social card served. Four local CSV checks executed; build, PDF export and hosted acceptance not run.",
+      "contributors": [
+        [
+          "0utLawzz",
+          249535948
+        ]
+      ],
+      "pin": "d62cf3c37471e48a12637d80684c6615190196e8",
+      "branch": "main"
+    },
+    "file_groups": [
+      [
+        "CSV and data mapping",
+        "src/components/DataWorkspace.tsx; src/utils/csvParser.ts; src/types.ts",
+        "Parse and map records, including duplicate input headers"
+      ],
+      [
+        "Form alignment",
+        "src/components/FormMergeWorkspace.tsx; src/components/MergedFormSheet.tsx; src/data/defaultData.ts",
+        "Coordinate placement and on-screen preview"
+      ],
+      [
+        "PDF and dispatch",
+        "src/utils/pdfExporter.ts; src/utils/labelGrouping.ts; src/components/HalfA4LabelSheet.tsx",
+        "A4 archival format and half-A4 grouping"
+      ],
+      [
+        "Local archive",
+        "src/App.tsx; src/components/RecordsArchiveWorkspace.tsx",
+        "Browser workspace and archive controls"
+      ],
+      [
+        "Release and docs",
+        "vercel.json; AGENTS.md; MEMORY.md; SECURITY.md",
+        "Build configuration and operating guidance"
+      ]
+    ]
   },
   "12": {
     "name": "Brandex Tax NTN",
@@ -513,17 +558,22 @@ const BRANDEX_REPOS = {
     "deploy": null,
     "status": [
       2,
-      0,
-      0,
-      0,
+      2,
+      1,
+      2,
       0
     ],
-    "current": "Map files & schema",
-    "next": "Verify setup",
+    "current": "Verify results",
+    "next": "Review isolated setup",
     "detail": {
-      "schema": "Database or data-model review pending. No schema is assumed.",
-      "structure": "Folder and file usage review pending.",
-      "audit": "No detailed audit recorded. Source review, defensive checks and test outcomes will be added here."
+      "schema": "Standalone service data. No trademark-case dependency; schema details stay private.",
+      "structure": "Restricted source reviewed. Grouped file paths and technical findings are not published here.",
+      "audit": "Read-only source review and focused offline logic tests completed. Hosted roles, operations and deployment acceptance not verified."
+    },
+    "followup": {
+      "bugs": "Detailed findings are restricted; hosted acceptance pending.",
+      "tips": "Keep standalone tax workflows outside the current trademark integration.",
+      "checks": "Private documented setup and local logic were checked. No client records, account details or deployment identifiers published."
     }
   },
   "13": {
