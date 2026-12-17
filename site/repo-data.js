@@ -283,49 +283,109 @@ const BRANDEX_REPOS = {
     "note": "Compare with the current Brandex Workflow.",
     "restricted": false,
     "source": "https://github.com/net2nadeem/BR-Workflow",
-    "audit": null,
+    "audit": "https://github.com/net2nadeem/BR-Workflow/tree/f97f9616fefc1cc48e835441722818824e7f221a",
     "logo": null,
     "deploy": null,
     "status": [
       2,
-      0,
-      0,
-      0,
+      2,
+      1,
+      2,
       0
     ],
-    "current": "Map files & schema",
-    "next": "Verify setup",
+    "current": "Verify results",
+    "next": "Test isolated document flow",
     "detail": {
-      "schema": "Database or data-model review pending. No schema is assumed.",
-      "structure": "Folder and file usage review pending.",
-      "audit": "No detailed audit recorded. Source review, defensive checks and test outcomes will be added here."
-    }
+      "schema": "Tracked SQL defines four tables: clients, trademark records, history, and documents. Hosted tables, access roles and policies were not verified.",
+      "structure": "Next.js workflow fork; case UI, Supabase records, and a separate Apps Script document path.",
+      "audit": "Six offline checks passed on case mapping, retry drafts and records routing. Apps Script syntax also passed. No full build, backup restore, hosted form generation, or acceptance test was run."
+    },
+    "followup": {
+      "bugs": "No runtime defect confirmed in the tested paths. Offline-to-cloud synchronization is described in the README but was not demonstrated.",
+      "tips": "Keep the current Workflow as the primary source. Test recovery and TM-1/TM-48 generation against one synthetic case before borrowing code from the fork.",
+      "checks": "84 tracked files. 9/11 Brandex categories present: README, About, install, deploy, dependencies, CI, security, maintainer notes and contributors. No standalone agent guide or ADR set found. GitHub social card visible; custom configuration unverified. Homepage listed; commit match unverified.",
+      "contributors": [
+        [
+          "0utLawzz",
+          249535948
+        ]
+      ],
+      "pin": "f97f9616fefc1cc48e835441722818824e7f221a",
+      "branch": "main"
+    },
+    "file_groups": [
+      [
+        "Clients and cases",
+        "app/clients/page.tsx; app/records/page.tsx; lib/case-fields.ts",
+        "Client and case screens and field mapping."
+      ],
+      [
+        "Document generation",
+        "app/trademark-application/page.tsx; app/api/applications/route.ts; Code.gs; lib/generation-retry.ts",
+        "Application entry, Apps Script document path and retry drafts."
+      ],
+      [
+        "Data and release",
+        "supabase_schema.sql; lib/supabase-db.ts; lib/standalone-db.ts; .github/workflows/ci.yml; DEPLOY-GUIDE.md",
+        "Data definitions, local fallback and release instructions."
+      ]
+    ]
   },
   "7": {
     "name": "Brandex CMS v2",
     "group": "Legacy & References",
     "badge": "CMS reference",
-    "role": "Earlier CMS reference identified by the owner.",
-    "note": "Schema and lineage still to verify.",
+    "role": "Earlier CMS workspace scaffold; not a runnable case system at this revision.",
+    "note": "Historical reference only. Use the current Database CMS for case schema.",
     "restricted": false,
     "source": "https://github.com/net2nadeem/Brandex-CMS-v2",
-    "audit": null,
+    "audit": "https://github.com/net2nadeem/Brandex-CMS-v2/tree/316333b82c2d3de1b0798f9a1903c16f2db5de8d",
     "logo": null,
     "deploy": null,
     "status": [
       2,
-      0,
-      0,
-      0,
+      2,
+      1,
+      2,
       0
     ],
-    "current": "Map files & schema",
-    "next": "Verify setup",
+    "current": "Source reviewed",
+    "next": "Find runnable CMS revision",
     "detail": {
-      "schema": "Database or data-model review pending. No schema is assumed.",
-      "structure": "Folder and file usage review pending.",
-      "audit": "No detailed audit recorded. Source review, defensive checks and test outcomes will be added here."
-    }
+      "schema": "No application tables at this pinned revision; the schema barrel exports no models.",
+      "structure": "An early Replit pnpm workspace with a mockup shell, a health-only API, and a database scaffold. It is not the current Database CMS.",
+      "audit": "Pinned inventory and source checked; one build-script syntax check passed. No runnable case-management flow found in this revision. Workspace build, database and hosting were not exercised."
+    },
+    "followup": {
+      "bugs": "No runtime defect assessed. Case routes and data models are absent in this revision; the setup document still has template placeholders.",
+      "tips": "Keep this as a historical scaffold. Use the current Database CMS schema for integration, or recover the actual runnable legacy revision before comparing features.",
+      "checks": "114 tracked files. 4/11 Brandex categories present: About, setup commands, dependencies with pnpm lock, and public contributors. No README, deployment guide, CI, agent instructions, ADR, security guide or usable maintainer notes found. GitHub social card visible; custom configuration unverified.",
+      "contributors": [
+        [
+          "replit-agent",
+          207944715
+        ]
+      ],
+      "pin": "316333b82c2d3de1b0798f9a1903c16f2db5de8d",
+      "branch": "main"
+    },
+    "file_groups": [
+      [
+        "Mockup workspace",
+        "artifacts/mockup-sandbox/src/App.tsx; artifacts/mockup-sandbox/src/.generated/mockup-components.ts",
+        "Preview shell; generated component catalog is empty."
+      ],
+      [
+        "API and data",
+        "artifacts/api-server/src/routes/index.ts; artifacts/api-server/src/routes/health.ts; lib/db/src/schema/index.ts",
+        "Health route and empty production-model export."
+      ],
+      [
+        "Contracts and setup",
+        "lib/api-spec/openapi.yaml; pnpm-workspace.yaml; pnpm-lock.yaml; replit.md",
+        "API contract, workspace configuration and template setup notes."
+      ]
+    ]
   },
   "8": {
     "name": "Brandex Client Ledger",
@@ -335,23 +395,53 @@ const BRANDEX_REPOS = {
     "note": "Compare with the current Client Ledger before reusing functions.",
     "restricted": false,
     "source": "https://github.com/net2nadeem/Brandex-Client-Ledger",
-    "audit": null,
+    "audit": "https://github.com/net2nadeem/Brandex-Client-Ledger/tree/70c14bf5392a479a1757ca0e8e6b28b22bbe9b80",
     "logo": null,
     "deploy": null,
     "status": [
       2,
-      0,
-      0,
-      0,
+      2,
+      1,
+      2,
       0
     ],
-    "current": "Map files & schema",
-    "next": "Verify setup",
+    "current": "Verify results",
+    "next": "Test isolated payment linkage",
     "detail": {
-      "schema": "Database or data-model review pending. No schema is assumed.",
-      "structure": "Folder and file usage review pending.",
-      "audit": "No detailed audit recorded. Source review, defensive checks and test outcomes will be added here."
-    }
+      "schema": "Five declared core tables in the first migration: series, clients, stage rates, cases and ledger entries. Hosted roles, tables and payment permissions not checked.",
+      "structure": "Static browser ledger fork. Feature scripts handle clients, charges, receipts and reports; SQL migrations define storage and a payment-status interface.",
+      "audit": "All five local JavaScript files passed syntax checks. No payment writes, hosted acceptance, financial reconciliation or automatic CMS synchronization tested."
+    },
+    "followup": {
+      "bugs": "The pinned README links to a LICENSE file that is absent. The advertised CMS payment feed was not verified end to end.",
+      "tips": "Use the current Client Ledger as the payment authority. Test partial/full payments, voids and repeat submissions in isolation. Resolve what links a case before it receives a TM number.",
+      "checks": "25 tracked files. 7/11 Brandex categories present: README, About, install, deploy, security, maintainer notes and contributors. No lockfile-managed dependency setup, tracked CI, standalone agent guidance, or ADR set found. Five of six README local links resolved. GitHub social card visible; custom configuration and hosted revision unverified.",
+      "contributors": [
+        [
+          "0utLawzz",
+          249535948
+        ]
+      ],
+      "pin": "70c14bf5392a479a1757ca0e8e6b28b22bbe9b80",
+      "branch": "main"
+    },
+    "file_groups": [
+      [
+        "Clients and cases",
+        "index.html; app.js",
+        "Client groups, stage rates and linked case lookup."
+      ],
+      [
+        "Charges, payments and receipts",
+        "app.js; gaps.js; gaps-print.js",
+        "Ledger posting interface, reporting and printing."
+      ],
+      [
+        "Data and deployment",
+        "supabase/migrations/; vercel.json; README.md; SECURITY.md",
+        "Database schema, payment interface and deployment guidance."
+      ]
+    ]
   },
   "9": {
     "name": "Brandex Drive Parser",
