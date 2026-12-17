@@ -22,10 +22,15 @@ Private engineering reference. First scope: trademark only. This is not a case-f
 | [net2nadeem/BR-Workflow](https://github.com/net2nadeem/BR-Workflow) | `main` | Related repository on second GitHub connection; lineage and active deployment not assumed. | Discovery only |
 | [0utLawzz/RemitMerge-Studio](https://github.com/0utLawzz/RemitMerge-Studio) | `main` | Browser-based PDF merge reference; not a Brandex case data source. | Source preview |
 
+| [0utLawzz/stamp-batch](https://github.com/0utLawzz/stamp-batch) | `main` | Local batch scan, PDF and image-processing helper. | Candidate; adoption unverified |
+| [0utLawzz/Document-Enhancer](https://github.com/0utLawzz/Document-Enhancer) | `main` | Local scan enhancement and cleanup. | Candidate; adoption unverified |
+
+[Repository discovery and inclusion rules](audits/repository-discovery.md)
+
 ## Reading order
 
 1. [Trademark source blueprint](rules/trademark-source-blueprint.md)
 2. [Audit method and template](audits/README.md)
 3. [Open decisions](decisions/README.md)
 
-Catalog reflects repositories discovered from both connected accounts on 17-Dec-2026, not an assertion that no other related repositories exist. Begin audits with Database CMS, Client Ledger, Workflow, and Drive Parser; then compare handover and historical generators before proposing replacements.
+Both connected accounts were screened on 17-Dec-2026 (32 visible source repos, 15 indexed including candidates). Inaccessible repos were not assessed. Begin audits with Database CMS, Client Ledger, Workflow, and Drive Parser; then compare handover and historical generators before proposing replacements.
